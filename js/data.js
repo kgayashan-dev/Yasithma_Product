@@ -3,7 +3,7 @@
 window.YASITHMA_DATA = {
   whatsappNumber: '94767644654',
   freeDeliveryThresholdLkr: 3500,
-  standardDeliveryLkr: 350,
+  standardDeliveryLkr: 400,
 
   categories: [
     {
