@@ -1872,3 +1872,13 @@ img {
     scroll-behavior: auto !important;
   }
 }
+
+.brand-logo-img {
+  height: 2.75rem;
+  width: auto;
+  object-fit: contain;
+  transition: transform 0.2s ease;
+}
+.brand-logo:hover .brand-logo-img {
+  transform: scale(1.05);
+}

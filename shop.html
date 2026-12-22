@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/png" href="images/yasithma-logo.png" />
   <title>Shop All Products | Yasithma Products</title>
   <style>
 /* ==========================================================================
@@ -1880,6 +1881,17 @@ img {
   }
 }
 
+
+.brand-logo-img {
+  height: 2.75rem;
+  width: auto;
+  object-fit: contain;
+  transition: transform 0.2s ease;
+}
+.brand-logo:hover .brand-logo-img {
+  transform: scale(1.05);
+}
+
 </style>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -1899,7 +1911,7 @@ img {
       </button>
 
       <a href="index.html" class="brand-logo">
-        <div class="brand-monogram"><span>YA</span></div>
+        <img src="images/yasithma-logo.png" alt="Yasithma Products Logo" class="brand-logo-img" />
         <div class="brand-text">
           <span class="brand-name">Yasithma</span>
           <span class="brand-sub">Products • Ceylon</span>
@@ -1996,9 +2008,7 @@ img {
       <div class="footer-grid">
         <div class="footer-brand">
           <div style="display:flex;align-items:center;gap:0.75rem;">
-            <div class="brand-monogram" style="background:rgba(245,241,231,0.1);border-color:var(--gold);">
-              <span>YA</span>
-            </div>
+            <img src="images/yasithma-logo.png" alt="Yasithma Products Logo" class="brand-logo-img" style="height:3rem;" />
             <div>
               <p class="font-serif" style="font-size:1.25rem;font-weight:600;color:var(--ivory);">Yasithma Products</p>
               <p style="font-size:11px;color:var(--gold);letter-spacing:0.1em;text-transform:uppercase;">Pure Ceylon Botanicals</p>
