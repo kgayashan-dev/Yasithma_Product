@@ -39,7 +39,7 @@ window.YASITHMA_DATA = {
         'Whole dried Ceylon Blue Butterfly Pea flowers that steep into a vivid sapphire infusion.',
       ingredients: '100% Dried Blue Butterfly Pea Flowers (Clitoria ternatea)',
       netWeight: '50g',
-      priceLkr: 450,
+      priceLkr: 444,
       isSamplePrice: false,
       stockQuantity: 25,
       isAvailable: true,
