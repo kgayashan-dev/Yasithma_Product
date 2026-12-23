@@ -57,7 +57,7 @@ window.YASITHMA_DATA = {
       shortDescription: 'Finely milled traditional Sri Lankan Heen Bovitiya leaf powder.',
       ingredients: '100% Heen Bovitiya Leaf Powder (Osbeckia octandra)',
       netWeight: '50g',
-      priceLkr: 350,
+      priceLkr: 380,
       isSamplePrice: false,
       stockQuantity: 30,
       isAvailable: true,
