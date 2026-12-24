@@ -699,6 +699,102 @@
     if (yearEl) yearEl.textContent = String(new Date().getFullYear());
   }
 
+  // --- Festive Snowfall Overlay ---
+  function initSnowfall() {
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      return;
+    }
+
+    const canvas = document.createElement('canvas');
+    canvas.id = 'snow-canvas';
+    canvas.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(canvas);
+
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    let width = (canvas.width = window.innerWidth);
+    let height = (canvas.height = window.innerHeight);
+
+    const flakeCount = Math.min(55, Math.max(25, Math.floor(width / 26)));
+    const flakes = Array.from({ length: flakeCount }, () => ({
+      x: Math.random() * width,
+      y: Math.random() * height,
+      r: 1.5 + Math.random() * 2.8,
+      speedY: 0.45 + Math.random() * 0.9,
+      drift: Math.random() * Math.PI * 2,
+      driftSpeed: 0.01 + Math.random() * 0.02,
+      opacity: 0.35 + Math.random() * 0.45,
+    }));
+
+    window.addEventListener(
+      'resize',
+      () => {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+      },
+      { passive: true }
+    );
+
+    function draw() {
+      ctx.clearRect(0, 0, width, height);
+      for (const f of flakes) {
+        f.y += f.speedY;
+        f.drift += f.driftSpeed;
+        f.x += Math.sin(f.drift) * 0.45;
+
+        if (f.y > height + 10) {
+          f.y = -10;
+          f.x = Math.random() * width;
+        }
+        if (f.x > width + 10) f.x = -10;
+        if (f.x < -10) f.x = width + 10;
+
+        ctx.beginPath();
+        ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(255, 255, 255, ${f.opacity})`;
+        ctx.fill();
+      }
+      requestAnimationFrame(draw);
+    }
+
+    requestAnimationFrame(draw);
+  }
+
+  // --- Scroll Reveal Transitions ---
+  function initScrollReveal() {
+    const targets = document.querySelectorAll(
+      '.hero-copy, .hero-media, .category-card, .product-card, .promise-card, .ritual-card, .story-media, .story-copy, .journal-card, .newsletter-inner'
+    );
+    if (!targets.length) return;
+
+    if (
+      !('IntersectionObserver' in window) ||
+      (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)
+    ) {
+      return;
+    }
+
+    targets.forEach((el, idx) => {
+      el.classList.add('reveal');
+      el.style.transitionDelay = `${Math.min((idx % 4) * 70, 210)}ms`;
+    });
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.1, rootMargin: '0px 0px -30px 0px' }
+    );
+
+    targets.forEach((el) => observer.observe(el));
+  }
+
   // --- Boot ---
   document.addEventListener('DOMContentLoaded', () => {
     loadState();
@@ -710,5 +806,7 @@
     initHomePage();
     initShopPage();
     initFooterYear();
+    initSnowfall();
+    initScrollReveal();
   });
 })();

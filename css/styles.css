@@ -1882,3 +1882,98 @@ img {
 .brand-logo:hover .brand-logo-img {
   transform: scale(1.05);
 }
+
+/* ==========================================================================
+   Festive Snowfall & Smooth Transitions
+   ========================================================================== */
+#snow-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 60;
+}
+
+@keyframes gentleFloat {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes modalPopIn {
+  from {
+    opacity: 0;
+    transform: scale(0.96) translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes drawerSlideLeft {
+  from {
+    opacity: 0.5;
+    transform: translateX(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.hero-img-frame--tall {
+  animation: gentleFloat 6s ease-in-out infinite;
+}
+
+.hero-collage__stack .hero-img-frame--square {
+  animation: gentleFloat 7s ease-in-out 0.6s infinite;
+}
+
+.hero-collage__stack .hero-img-frame--wide {
+  animation: gentleFloat 6.5s ease-in-out 1.2s infinite;
+}
+
+.product-card,
+.category-card,
+.promise-card,
+.journal-card {
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+}
+
+.product-card:hover,
+.category-card:hover,
+.promise-card:hover,
+.journal-card:hover {
+  transform: translateY(-4px);
+}
+
+.btn-primary:hover,
+.btn-terracotta:hover {
+  transform: translateY(-1px);
+}
+
+.quickview-modal {
+  animation: modalPopIn 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.overlay-backdrop--end .drawer-panel {
+  animation: drawerSlideLeft 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Scroll-reveal utility */
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
