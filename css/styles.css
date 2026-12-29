@@ -21,6 +21,7 @@
 
   --font-serif: 'Playfair Display', Georgia, serif;
   --font-sans: 'DM Sans', system-ui, -apple-system, sans-serif;
+  --font-sinhala: 'Noto Sans Sinhala', var(--font-sans);
 
   --shadow-botanical: 0 10px 30px -10px rgba(36, 76, 56, 0.08);
   --shadow-card-hover: 0 20px 40px -15px rgba(36, 76, 56, 0.14);
@@ -977,10 +978,17 @@ img {
 }
 
 .product-card__sinhala {
-  font-size: 0.75rem;
-  color: var(--sage);
-  font-weight: 500;
-  margin-top: 0.125rem;
+  font-family: var(--font-sinhala);
+  font-size: 0.9rem;
+  color: var(--forest);
+  background-color: var(--sage-soft);
+  font-weight: 600;
+  display: inline-block;
+  padding: 0.15rem 0.65rem;
+  border-radius: var(--radius-full);
+  margin-top: 0.3rem;
+  margin-bottom: 0.35rem;
+  line-height: 1.45;
 }
 
 .product-card__desc {

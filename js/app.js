@@ -366,8 +366,8 @@
               <span>Net Wt: ${escapeHtml(product.netWeight)}</span>
               <span class="${inStock ? 'stock-ok' : 'stock-out'}">${inStock ? 'In Stock' : 'Unavailable'}</span>
             </div>
-            <h3 class="product-card__title">${escapeHtml(product.name)}</h3>
             ${product.sinhalaName ? `<p class="product-card__sinhala">${escapeHtml(product.sinhalaName)}</p>` : ''}
+            <h3 class="product-card__title">${escapeHtml(product.name)}</h3>
             <p class="product-card__desc">${escapeHtml(product.shortDescription)}</p>
           </div>
           <div class="product-card__footer">
@@ -414,6 +414,11 @@
     document.getElementById('qv-img').src = product.imageUrl;
     document.getElementById('qv-img').alt = product.name;
     document.getElementById('qv-meta').textContent = `${product.categoryName} • ${product.netWeight}`;
+    const qvSinhala = document.getElementById('qv-sinhala');
+    if (qvSinhala) {
+      qvSinhala.textContent = product.sinhalaName || '';
+      qvSinhala.classList.toggle('hidden', !product.sinhalaName);
+    }
     document.getElementById('qv-title').textContent = product.name;
     document.getElementById('qv-price').textContent = `LKR ${formatLkr(product.priceLkr)}`;
     document.getElementById('qv-desc').textContent = product.shortDescription;
