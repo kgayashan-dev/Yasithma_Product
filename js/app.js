@@ -121,6 +121,7 @@
       state.items.push({
         productId: product.id,
         name: product.name,
+        sinhalaName: product.sinhalaName || '',
         slug: product.slug,
         netWeight: product.netWeight,
         priceLkr: product.priceLkr,
@@ -243,8 +244,10 @@
     }
 
     itemsEl.innerHTML = state.items
-      .map(
-        (item) => `
+      .map((item) => {
+        const matchedProduct = DATA.products.find((p) => p.id === item.productId);
+        const sinhalaName = item.sinhalaName || (matchedProduct ? matchedProduct.sinhalaName : '');
+        return `
         <div class="cart-item">
           <div class="cart-item__img-wrap">
             <img src="${escapeHtml(item.imageUrl)}" alt="${escapeHtml(item.name)}" />
@@ -252,7 +255,10 @@
           <div class="cart-item__info">
             <div>
               <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:0.5rem;">
-                <span class="font-serif" style="font-size:0.875rem;font-weight:600;color:var(--forest);">${escapeHtml(item.name)}</span>
+                <div>
+                  ${sinhalaName ? `<p style="font-family:var(--font-sinhala);font-size:1rem;font-weight:700;color:var(--forest);line-height:1.25;">${escapeHtml(sinhalaName)}</p>` : ''}
+                  <span class="font-serif" style="font-size:0.875rem;font-weight:600;color:var(--botanical-text);">${escapeHtml(item.name)}</span>
+                </div>
                 <button type="button" aria-label="Remove item" data-cart-remove="${escapeHtml(item.productId)}" style="color:rgba(38,53,44,0.5);">
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>
                 </button>
@@ -271,8 +277,8 @@
             </div>
           </div>
         </div>
-      `
-      )
+      `;
+      })
       .join('');
 
     if (footerEl) {
