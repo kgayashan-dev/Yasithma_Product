@@ -378,7 +378,11 @@
             ${product.sinhalaName ? `<p class="product-card__sinhala">${escapeHtml(product.sinhalaName)}</p>` : ''}
             <h3 class="product-card__title">${escapeHtml(product.name)}</h3>
             ${product.tamilName ? `<p class="product-card__tamil">${escapeHtml(product.tamilName)}</p>` : ''}
-            <p class="product-card__desc">${escapeHtml(product.shortDescription)}</p>
+            <div class="product-card__desc-group">
+              ${product.shortDescriptionSi ? `<p class="product-card__desc product-card__desc--si">${escapeHtml(product.shortDescriptionSi)}</p>` : ''}
+              <p class="product-card__desc">${escapeHtml(product.shortDescription)}</p>
+              ${product.shortDescriptionTa ? `<p class="product-card__desc product-card__desc--ta">${escapeHtml(product.shortDescriptionTa)}</p>` : ''}
+            </div>
           </div>
           <div class="product-card__footer">
             <div>
@@ -436,7 +440,17 @@
       qvTamil.classList.toggle('hidden', !product.tamilName);
     }
     document.getElementById('qv-price').textContent = `LKR ${formatLkr(product.priceLkr)}`;
+    const qvDescSi = document.getElementById('qv-desc-si');
+    if (qvDescSi) {
+      qvDescSi.textContent = product.shortDescriptionSi || '';
+      qvDescSi.classList.toggle('hidden', !product.shortDescriptionSi);
+    }
     document.getElementById('qv-desc').textContent = product.shortDescription;
+    const qvDescTa = document.getElementById('qv-desc-ta');
+    if (qvDescTa) {
+      qvDescTa.textContent = product.shortDescriptionTa || '';
+      qvDescTa.classList.toggle('hidden', !product.shortDescriptionTa);
+    }
     document.getElementById('qv-ingredients').textContent = product.ingredients;
     const shopLink = document.getElementById('qv-shop-link');
     if (shopLink) {

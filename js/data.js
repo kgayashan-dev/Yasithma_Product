@@ -38,6 +38,10 @@ window.YASITHMA_DATA = {
       categorySlug: 'herbal-teas',
       shortDescription:
         'Whole dried Ceylon Blue Butterfly Pea flowers that steep into a vivid sapphire infusion.',
+      shortDescriptionSi:
+        'නිල් පැහැති ස්වභාවික පානයක් සාදාගත හැකි වියළි සම්පූර්ණ නිල් කටරොළු මල්.',
+      shortDescriptionTa:
+        'தூய நீல நிற மூலிகை தேநீர் தயாரிக்க உதவும் உலர்ந்த சங்குப்பூ இதழ்கள்.',
       ingredients: '100% Dried Blue Butterfly Pea Flowers (Clitoria ternatea)',
       netWeight: '50g',
       priceLkr: 450,
@@ -57,6 +61,8 @@ window.YASITHMA_DATA = {
       categoryName: 'Herbal Powders',
       categorySlug: 'herbal-powders',
       shortDescription: 'Finely milled traditional Sri Lankan Heen Bovitiya leaf powder.',
+      shortDescriptionSi: 'සාම්ප්‍රදායික ශ්‍රී ලාංකික හීන් බෝවිටියා පත්‍ර සියුම්ව අඹරා සකස් කළ කුඩු.',
+      shortDescriptionTa: 'பாரம்பரிய இலங்கை ஹீன் போவிட்டியா இலைகளை நுண்ணியதாக அரைத்த தூள்.',
       ingredients: '100% Heen Bovitiya Leaf Powder (Osbeckia octandra)',
       netWeight: '50g',
       priceLkr: 380,
@@ -76,6 +82,8 @@ window.YASITHMA_DATA = {
       categoryName: 'Herbal Powders',
       categorySlug: 'herbal-powders',
       shortDescription: 'Pure Ceylon Welpenala botanical powder in a resealable freshness pouch.',
+      shortDescriptionSi: 'නැවුම් බව රැකෙන පැකට්ටුවක ඇසුරුම් කළ පිරිසිදු වැල්පෙනෙල කුඩු.',
+      shortDescriptionTa: 'புத்துணர்ச்சி காக்கும் பையில் அடைக்கப்பட்ட தூய இலங்கை முடக்கத்தான் தூள்.',
       ingredients: '100% Welpenala Powder (Cardiospermum halicacabum)',
       netWeight: '50g',
       priceLkr: 350,
@@ -96,6 +104,10 @@ window.YASITHMA_DATA = {
       categorySlug: 'botanical-products',
       shortDescription:
         'Aromatic shade-dried Ceylon curry leaves milled into fine culinary & herbal powder.',
+      shortDescriptionSi:
+        'සුවඳවත් ශ්‍රී ලාංකික කරපිංචා කොළ සෙවණේ වියළා සියුම්ව අඹරා සකස් කළ කුඩු.',
+      shortDescriptionTa:
+        'நிழலில் உலர்த்திய நறுமணமுள்ள இலங்கை கறிவேப்பிலையை நுண்ணியதாக அரைத்த தூள்.',
       ingredients: '100% Ceylon Curry Leaves (Murraya koenigii)',
       netWeight: '50g',
       priceLkr: 300,
@@ -116,6 +128,10 @@ window.YASITHMA_DATA = {
       categorySlug: 'herbal-teas',
       shortDescription:
         'Ruby-red Ceylon hibiscus petals offering a crisp, tart, refreshing herbal brew.',
+      shortDescriptionSi:
+        'ප්‍රබෝධමත් ඇඹුල් රසැති රතු පැහැති පානයක් සඳහා වියළි පොකුරු වද මල් පෙති.',
+      shortDescriptionTa:
+        'புத்துணர்ச்சியூட்டும் சிவப்பு நிற தேநீருக்கான உலர்ந்த செம்பருத்தி பூ இதழ்கள்.',
       ingredients: '100% Dried Hibiscus Flowers',
       netWeight: '50g',
       priceLkr: 420,
@@ -136,6 +152,10 @@ window.YASITHMA_DATA = {
       categorySlug: 'herbal-teas',
       shortDescription:
         'Traditional aromatic Sri Lankan Iramusu herbal infusion with warm vanilla-like notes.',
+      shortDescriptionSi:
+        'සුවඳවත් හා සිසිලස ගෙනදෙන සාම්ප්‍රදායික ශ්‍රී ලාංකික ඉරමුසු ඖෂධීය පානය.',
+      shortDescriptionTa:
+        'இனிமையான நறுமணமும் குளிர்ச்சியும் தரும் பாரம்பரிய இலங்கை நன்னாரி மூலிகை தேநீர்.',
       ingredients: '100% Ceylon Iramusu (Hemidesmus indicus)',
       netWeight: '50g',
       priceLkr: 380,
@@ -155,6 +175,8 @@ window.YASITHMA_DATA = {
       categoryName: 'Herbal Powders',
       categorySlug: 'herbal-powders',
       shortDescription: 'Pure Ceylon Yaki Naran leaf powder prepared according to traditional methods.',
+      shortDescriptionSi: 'සාම්ප්‍රදායික ක්‍රමයට සැකසූ පිරිසිදු ශ්‍රී ලාංකික යකි නාරං පත්‍ර කුඩු.',
+      shortDescriptionTa: 'பாரம்பரிய முறைப்படி தயாரிக்கப்பட்ட தூய இலங்கை யகி நாரன் இலை தூள்.',
       ingredients: '100% Yaki Naran Powder (Atalantia ceylanica)',
       netWeight: '50g',
       priceLkr: 360,
@@ -175,6 +197,10 @@ window.YASITHMA_DATA = {
       categorySlug: 'botanical-products',
       shortDescription:
         'Bold, sun-dried whole Ceylon black peppercorns packed in a 100g freshness pouch.',
+      shortDescriptionSi:
+        'හිරු එළියෙන් වියළා නැවුම්ව ඇසුරුම් කළ සැර හා සුවඳවත් සම්පූර්ණ ලංකා ගම්මිරිස් (100g).',
+      shortDescriptionTa:
+        'வெயிலில் உலர்த்தி புத்துணர்ச்சியுடன் அடைக்கப்பட்ட காரமான இலங்கை முழு கருமிளகு (100g).',
       ingredients: '100% Whole Ceylon Black Peppercorns',
       netWeight: '100g',
       priceLkr: 320,
