@@ -22,6 +22,7 @@
   --font-serif: 'Playfair Display', Georgia, serif;
   --font-sans: 'DM Sans', system-ui, -apple-system, sans-serif;
   --font-sinhala: 'Abhaya Libre', var(--font-serif);
+  --font-tamil: 'Noto Sans Tamil', var(--font-sans);
 
   --shadow-botanical: 0 10px 30px -10px rgba(36, 76, 56, 0.08);
   --shadow-card-hover: 0 20px 40px -15px rgba(36, 76, 56, 0.14);
@@ -989,6 +990,15 @@ img {
   margin-top: 0.3rem;
   margin-bottom: 0.35rem;
   line-height: 1.45;
+}
+
+.product-card__tamil {
+  font-family: var(--font-tamil);
+  font-size: 0.85rem;
+  color: var(--sage);
+  font-weight: 600;
+  margin-top: 0.2rem;
+  line-height: 1.4;
 }
 
 .product-card__desc {

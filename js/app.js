@@ -122,6 +122,7 @@
         productId: product.id,
         name: product.name,
         sinhalaName: product.sinhalaName || '',
+        tamilName: product.tamilName || '',
         slug: product.slug,
         netWeight: product.netWeight,
         priceLkr: product.priceLkr,
@@ -247,6 +248,7 @@
       .map((item) => {
         const matchedProduct = DATA.products.find((p) => p.id === item.productId);
         const sinhalaName = item.sinhalaName || (matchedProduct ? matchedProduct.sinhalaName : '');
+        const tamilName = item.tamilName || (matchedProduct ? matchedProduct.tamilName : '');
         return `
         <div class="cart-item">
           <div class="cart-item__img-wrap">
@@ -258,6 +260,7 @@
                 <div>
                   ${sinhalaName ? `<p style="font-family:var(--font-sinhala);font-size:1rem;font-weight:700;color:var(--forest);line-height:1.25;">${escapeHtml(sinhalaName)}</p>` : ''}
                   <span class="font-serif" style="font-size:0.875rem;font-weight:600;color:var(--botanical-text);">${escapeHtml(item.name)}</span>
+                  ${tamilName ? `<p style="font-family:var(--font-tamil);font-size:0.75rem;font-weight:500;color:var(--sage);line-height:1.3;">${escapeHtml(tamilName)}</p>` : ''}
                 </div>
                 <button type="button" aria-label="Remove item" data-cart-remove="${escapeHtml(item.productId)}" style="color:rgba(38,53,44,0.5);">
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>
@@ -374,6 +377,7 @@
             </div>
             ${product.sinhalaName ? `<p class="product-card__sinhala">${escapeHtml(product.sinhalaName)}</p>` : ''}
             <h3 class="product-card__title">${escapeHtml(product.name)}</h3>
+            ${product.tamilName ? `<p class="product-card__tamil">${escapeHtml(product.tamilName)}</p>` : ''}
             <p class="product-card__desc">${escapeHtml(product.shortDescription)}</p>
           </div>
           <div class="product-card__footer">
@@ -426,6 +430,11 @@
       qvSinhala.classList.toggle('hidden', !product.sinhalaName);
     }
     document.getElementById('qv-title').textContent = product.name;
+    const qvTamil = document.getElementById('qv-tamil');
+    if (qvTamil) {
+      qvTamil.textContent = product.tamilName || '';
+      qvTamil.classList.toggle('hidden', !product.tamilName);
+    }
     document.getElementById('qv-price').textContent = `LKR ${formatLkr(product.priceLkr)}`;
     document.getElementById('qv-desc').textContent = product.shortDescription;
     document.getElementById('qv-ingredients').textContent = product.ingredients;
@@ -664,6 +673,7 @@
             const match =
               p.name.toLowerCase().includes(q) ||
               (p.sinhalaName && p.sinhalaName.toLowerCase().includes(q)) ||
+              (p.tamilName && p.tamilName.toLowerCase().includes(q)) ||
               p.ingredients.toLowerCase().includes(q) ||
               p.shortDescription.toLowerCase().includes(q);
             if (!match) return false;
